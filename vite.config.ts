@@ -36,4 +36,22 @@ function copyStaticPortfolioAssets(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), copyStaticPortfolioAssets()],
+  build: {
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('three') || id.includes('@react-three')) {
+              return 'three-vendor';
+            }
+            if (id.includes('gsap') || id.includes('lucide-react')) {
+              return 'motion-vendor';
+            }
+            return 'vendor';
+          }
+        },
+      },
+    },
+  },
 });
