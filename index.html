@@ -1,1267 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vCard - Personal Portfolio</title>
-
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    /* Sleek Custom Certificates Detail Styling */
-    .cert-details {
-      margin-top: 15px;
-      padding: 10px;
-      background: var(--bg-gradient-jet);
-      border: 1px solid var(--jet);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .cert-details[open] {
-      background: var(--onyx);
-      border-color: var(--orange-yellow-crayola);
-    }
-    .cert-details summary {
-      font-weight: 500;
-      color: var(--orange-yellow-crayola);
-      font-size: 14px;
-      outline: none;
-      user-select: none;
-    }
-    .cert-sublist {
-      margin-top: 10px;
-      max-height: 250px;
-      overflow-y: auto;
-      padding-left: 15px;
-      list-style-type: square;
-    }
-    .cert-sublist li {
-      font-size: 13px;
-      color: var(--light-gray);
-      margin-bottom: 8px;
-      line-height: 1.4;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--jet);
-      cursor: default;
-    }
-    .cert-sublist li a {
-      color: var(--orange-yellow-crayola);
-      text-decoration: none;
-      transition: all 0.2s ease;
-      display: inline-block;
-      width: 100%;
-    }
-    .cert-sublist li a:hover {
-      color: var(--white);
-      transform: translateX(3px);
-    }
-    /* Scrollbar style for certificates */
-    .cert-sublist::-webkit-scrollbar {
-      width: 5px;
-    }
-    .cert-sublist::-webkit-scrollbar-track {
-      background: var(--onyx);
-      border-radius: 10px;
-    }
-    .cert-sublist::-webkit-scrollbar-thumb {
-      background: var(--orange-yellow-crayola);
-      border-radius: 10px;
-    }
-    /* Filtering display rules for Certificates */
-    .blog-post-item {
-      display: none !important;
-    }
-    .blog-post-item.active {
-      display: list-item !important;
-    }
-    /* Deep Analysis Callout Banner */
-    .analysis-banner {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 18px 0 22px;
-      padding: 14px 18px;
-      border: 1.5px dashed var(--orange-yellow-crayola);
-      border-radius: 10px;
-      background: rgba(255, 200, 7, 0.05);
-    }
-    .analysis-banner ion-icon {
-      font-size: 22px;
-      color: var(--orange-yellow-crayola);
-      flex-shrink: 0;
-    }
-    .analysis-banner p {
-      font-size: 13px;
-      color: var(--light-gray);
-      line-height: 1.5;
-    }
-    .analysis-banner a {
-      color: var(--orange-yellow-crayola);
-      font-weight: 600;
-      text-decoration: underline;
-      transition: opacity 0.2s;
-    }
-    .analysis-banner a:hover { opacity: 0.75; }
-    /* Action link button style for direct PDF/image viewing */
-    .view-cert-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 15px;
-      padding: 6px 12px;
-      background: transparent;
-      border: 1px solid var(--orange-yellow-crayola);
-      color: var(--orange-yellow-crayola);
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-    .view-cert-btn:hover {
-      background: var(--orange-yellow-crayola);
-      color: var(--smoky-black);
-    }
-    .blog-content-box {
-      background: var(--bg-gradient-rich-black-fogra-29);
-      border: 1px solid var(--jet);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-1);
-      transition: all 0.3s ease;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .blog-content-box:hover {
-      border-color: var(--orange-yellow-crayola);
-    }
-    
-    /* Premium Certificate Image Inline Display */
-    .cert-img-gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 15px;
-    }
-    .cert-img-wrapper {
-      background: var(--onyx);
-      border: 1px solid var(--jet);
-      border-radius: 12px;
-      padding: 10px;
-      flex: 1 1 calc(50% - 10px);
-      min-width: 140px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-    .cert-img-wrapper:hover {
-      border-color: var(--orange-yellow-crayola);
-      transform: translateY(-2px);
-    }
-    .cert-img-element {
-      max-width: 100%;
-      height: 120px;
-      object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid var(--jet);
-      background: #111;
-      transition: all 0.3s ease;
-    }
-    .cert-img-wrapper:hover .cert-img-element {
-      transform: scale(1.02);
-    }
-    .cert-img-label {
-      font-size: 11px;
-      color: var(--light-gray);
-      margin-top: 8px;
-      text-align: center;
-      font-weight: 500;
-    }
-    
-    /* Certificate Details Dropdown Alignment Fixes */
-    .cert-details {
-      margin-top: 15px;
-      background: var(--onyx);
-      border: 1px solid var(--jet);
-      border-radius: 8px;
-      padding: 12px 15px;
-    }
-    .cert-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--white-1);
-      outline: none;
-      list-style-position: inside;
-      transition: color 0.3s ease;
-    }
-    .cert-details summary:hover {
-      color: var(--orange-yellow-crayola);
-    }
-    .cert-sublist {
-      margin-top: 12px;
-      padding-left: 25px;
-      list-style-type: disc;
-    }
-    .cert-sublist li {
-      margin-bottom: 8px;
-      color: var(--light-gray);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .cert-sublist li a {
-      color: var(--light-gray);
-      transition: color 0.3s ease;
-    }
-    .cert-sublist li a:hover {
-      color: var(--orange-yellow-crayola);
-      text-decoration: underline;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maheswari M — Applied AI &amp; Full-Stack Atelier</title>
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
-
 <body>
+  <div id="aria-live-region" class="sr-only" aria-live="polite"></div>
 
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/m photo.png" alt="Maheswari M" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Maheswari M">Maheswari M</h1>
-          <p class="title">Full-Stack Developer &amp; Applied AI Specialist</p>
-           <!-- Updated LinkedIn Link -->
-<ul class="social-list">
-  <li class="social-item">
-     <a href="https://www.linkedin.com/in/maheswari-m-621249358" class="social-link" target="_blank">
-      <ion-icon name="logo-linkedin"></ion-icon>
-    </a>
-  </li>
-</ul>
-
-
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
+  <!-- Full-Bleed Fixed 3D Neural Atelier Backdrop -->
+  <div class="neural-backdrop" aria-hidden="false">
+    <canvas id="neural-canvas" role="img" aria-label="Interactive 3D iridescent neural core with four domain satellites"></canvas>
+    <div id="webgl-fallback" class="webgl-fallback">
+      <div>
+        <strong>Interactive 3D Atelier Unavailable</strong>
+        <p>Use the discipline pills below to explore Maheswari's engineering domains.</p>
       </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-            <a href="mailto:maheswarimuruganantham57@gmail.com" class="contact-link">maheswarimuruganantham57@gmail.com</a>
-            
-
-
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+919025338899" class="contact-link">+91 9025338899</a>
-
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="2005-04-26">2005-04-26 </time>
-
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Thanjavur, Tamil Nadu, India</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certificates</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-         <p>Dynamic and results-driven professional with a strong foundation in Full-Stack Development and Applied AI. Proficient in building responsive web applications using MERN stack and integrating AI-driven features. Passionate about leveraging cutting-edge technology to solve real-world problems through clean, scalable, and efficient code.</p>
-      
-         
-
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web Development</h4>
-
-                <p class="service-item-text">
-                  Creating responsive, interactive web applications using React and modern frontend tools.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Full-Stack Engineering</h4>
-
-                <p class="service-item-text">
-                  Building robust backend services with Node.js, Express, and MongoDB databases.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Applied AI Integration</h4>
-
-                <p class="service-item-text">
-                 Integrating GenAI models and automation workflows for enhanced user experiences.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">UI/UX Design</h4>
-
-                <p class="service-item-text">
-                  Designing intuitive interfaces focused on accessibility and user satisfaction.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Priya Raman</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                   Working with Maheswari was a great experience. She delivered a highly responsive and modern website ahead of schedule and exceeded our expectations in every aspect.
-                   </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Arun Dev</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Maheswari is a skilled developer who brought a lot of creative energy to our project. The results were exceptional and I would gladly recommend her to anyone in need of quality web development.
-                     </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Emily evans" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Sneha Kapoor</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                   Maheswari's ability to understand our requirements and turn them into a clean, efficient web application is outstanding. She was very communicative and professional throughout the project.
-                    </p>
-                </div>
-
-              </div>
-            </li>
-
-           
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Master of Computer Application (MCA) — Alagappa University</h4>
-              <span>July 2025 — May 2027</span>
-              <p class="timeline-text">Specialization in Full-Stack Development &amp; Applied AI.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">B.Sc. Computer Science — Gandhigram Rural Institute</h4>
-              <span>June 2022 — June 2025</span>
-              <p class="timeline-text">Foundation in CS, Data Structures, Algorithms and Programming.</p>
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Virtual Internship — Artificial Intelligence &amp; Data Science</h4>
-              <span>July 2025 — August 2025</span>
-              <p class="timeline-text">Worked on AI and Data Science concepts; performed data collection, preprocessing and analysis; built and tested machine learning models; collaborated to improve model accuracy.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Employability Skills &amp; Digital Literacy with AI</h4>
-              <span>November 2025 — December 2025</span>
-              <p class="timeline-text">Acquired practical knowledge in AI, Data Analytics and ML; performed data cleaning, visualization and exploratory analysis; built and evaluated ML models; collaborated on mini-projects using real-world data.</p>
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Full-Stack Development (MERN — MongoDB, Express, React, Node.js)</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 85%;"></div></div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Frontend — HTML5, CSS3, JavaScript, Bootstrap, React</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 88%;"></div></div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Backend — PHP, Node.js, Express.js, REST APIs</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 80%;"></div></div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Python, Data Analytics &amp; Machine Learning</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 78%;"></div></div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Applied AI — Generative AI, Prompt Engineering, Azure AI Foundry</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 82%;"></div></div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5">Tools — Git, GitHub, VS Code, Postman, AI IDEs</h5></div>
-              <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 85%;"></div></div>
-            </li>
-
-          </ul>
-
-        </section>
-
-        <!-- Key Certifications Highlight -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="ribbon-outline"></ion-icon></div>
-            <h3 class="h3">Key Certifications</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Microsoft AI Foundry &amp; Azure AI (80+ modules)</h4>
-              <p class="timeline-text">Generative AI, RAG, Fine-Tuning, Computer Vision, Agents, MCP, Security &amp; Identity.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">IBM Data Science &amp; Professional Skills</h4>
-              <p class="timeline-text">IBM-certified in Data Science and Communicating with Impact.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">HCL GUVI &amp; UI/UX Design</h4>
-              <p class="timeline-text">HCL-partnered GUVI certification and professional UI/UX design credential.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Infosys Generative AI Foundation &amp; Program Management</h4>
-              <p class="timeline-text">GenAI Foundations — IT Integration and Program Managers track.</p>
-            </li>
-          </ol>
-        </section>
-
-        <!-- Soft Skills -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="person-outline"></ion-icon></div>
-            <h3 class="h3">Soft Skills</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Collaborative Teamwork</h4>
-              <p class="timeline-text">Proven ability to work in teams on live projects and internship deliverables.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Continuous Learning Agility</h4>
-              <p class="timeline-text">Rapidly adapts to new technologies — from MERN to applied AI and cloud platforms.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Analytical Problem-Solving</h4>
-              <p class="timeline-text">Strong analytical thinking applied across data analysis, ML model evaluation and web architecture.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Professional Communication</h4>
-              <p class="timeline-text">Clear written and verbal communication; IBM-certified in Communicating with Impact.</p>
-            </li>
-          </ol>
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <!-- PROJECT 1: Green Glow -->
-            <li class="project-item active" data-filter-item data-category="web development">
-              <a href="https://vijaymahes9080.github.io/Green_Glow/" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project-1.jpg" alt="Green Glow E-Commerce" loading="lazy">
-                </figure>
-                <h3 class="project-title">Green Glow — Eco E-Commerce</h3>
-                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">HTML, CSS, JS, PHP</p>
-                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
-                  Full-stack e-commerce platform promoting sustainable living. Features product listing, cart and checkout with responsive design and environmental awareness focus.
-                </p>
-              </a>
-            </li>
-
-            <!-- PROJECT 2: Shoplane -->
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="https://vijaymahes9080.github.io/e-commerce-_website/" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project-2.png" alt="Shoplane E-Commerce" loading="lazy">
-                </figure>
-                <h3 class="project-title">Shoplane — E-Commerce Store</h3>
-                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">HTML, CSS, Bootstrap, JS</p>
-                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
-                  Responsive e-commerce platform for smooth browsing and purchasing. Designed user-friendly interface with product listing, cart and checkout features.
-                </p>
-              </a>
-            </li>
-
-            <!-- PROJECT 3: TravelYaari -->
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project-3.jpg" alt="TravelYaari" loading="lazy">
-                </figure>
-                <h3 class="project-title">TravelYaari — Travel Platform</h3>
-                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">HTML, CSS, JS, PHP</p>
-                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
-                  Responsive travel website showcasing tourist destinations. Built interactive UI with JavaScript, optimized mobile layout and smooth navigation.
-                </p>
-              </a>
-            </li>
-
-            <!-- PROJECT 4: Call Center Assistance -->
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project-1.jpg" alt="Call Center Assistance" loading="lazy">
-                </figure>
-                <h3 class="project-title">Call Center Assistance</h3>
-                <p class="project-category" style="color: var(--orange-yellow-crayola); font-weight: 500;">HTML, CSS, JavaScript, React</p>
-                <p style="font-size: 13.5px; color: var(--light-gray); margin-top: 8px; line-height: 1.5;">
-                  Web-based platform with structured layout and responsive design. Designed user-friendly interface for smooth navigation and enhanced usability.
-                </p>
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!-- #CERTIFICATES -->
-      <article class="blog" data-page="certificates">
-        <header>
-          <h2 class="h2 article-title">Certificates</h2>
-        </header>
-
-
-        <section class="blog-posts">
-          <ul class="filter-list">
-            <li class="filter-item"><button class="active" data-cert-filter-btn>All</button></li>
-            <li class="filter-item"><button data-cert-filter-btn>Internship</button></li>
-            <li class="filter-item"><button data-cert-filter-btn>Courses</button></li>
-            <li class="filter-item"><button data-cert-filter-btn>Extra</button></li>
-          </ul>
-
-          <ul class="blog-posts-list">
-
-            <!-- ===== INTERNSHIP ===== -->
-            <li class="blog-post-item active" data-cert-filter-item data-category="internship">
-              <div class="blog-content-box">
-                <div class="blog-meta"><p class="blog-category">Internship</p><span class="dot"></span><p class="blog-category">AI &amp; Technology</p></div>
-                <h3 class="h3 blog-item-title">Virtual AI Internships</h3>
-                <p class="blog-text">AICTE, Edunet &amp; Microsoft-linked AI virtual internship completions with digital badges.</p>
-                <div class="cert-img-gallery">
-                  <a href="Internship/mahes intership cer dec 25/M cred Artificial Intelligence Fundamentals.png" target="_blank">
-                    <div class="cert-img-wrapper">
-                      <img class="cert-img-element" src="Internship/mahes intership cer dec 25/M cred Artificial Intelligence Fundamentals.png" alt="AI Fundamentals Badge">
-                      <p class="cert-img-label">AI Fundamentals Badge</p>
-                    </div>
-                  </a>
-                  <a href="Internship/mahes intership cer dec 25/M cred badge for career.png" target="_blank">
-                    <div class="cert-img-wrapper">
-                      <img class="cert-img-element" src="Internship/mahes intership cer dec 25/M cred badge for career.png" alt="Career Essentials Badge">
-                      <p class="cert-img-label">Career Essentials Badge</p>
-                    </div>
-                  </a>
-                </div>
-                <details class="cert-details">
-                  <summary>&#128196; View All Internship Certificates (7)</summary>
-                  <ul class="cert-sublist">
-                    <li><a href="Internship/july - august AI Internship .pdf" target="_blank">July&#8211;Aug AI Internship (AICTE)</a></li>
-                    <li><a href="Internship/M internship nov-dec.pdf" target="_blank">Nov&#8211;Dec AI Internship</a></li>
-                    <li><a href="Internship/DOC-20250819-WA0005..pdf" target="_blank">Internship Completion Letter</a></li>
-                    <li><a href="Internship/mahes intership cer dec 25/M Artificial Intelligence Fundamentals.pdf" target="_blank">AI Fundamentals Certificate</a></li>
-                    <li><a href="Internship/mahes intership cer dec 25/M Career Essestials.pdf" target="_blank">Career Essentials Certificate</a></li>
-                    <li><a href="Internship/mahes intership cer dec 25/M Edunet-Artificial Intelligence.pdf" target="_blank">Edunet &#8211; Artificial Intelligence</a></li>
-                    <li><a href="Internship/mahes intership cer dec 25/M cred career.pdf" target="_blank">Career Credential</a></li>
-                  </ul>
-                </details>
-              </div>
-            </li>
-            <!-- COURSE CARD -->
-            <li class="blog-post-item active" data-cert-filter-item data-category="courses">
-              <div class="blog-content-box">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Microsoft Azure</p>
-                    <span class="dot"></span>
-                    <p class="blog-category">26 Credentials</p>
-                  </div>
-                  <h3 class="h3 blog-item-title">Microsoft Azure & Security Fundamentals</h3>
-                  <details class="cert-details">
-                    <summary>View All 26 Certifications</summary>
-                    <ul class="cert-sublist">
-                      <li><a href="Online course cer/m Describe cloud service types.pdf" target="_blank">Describe Cloud Service Types</a></li>
-                      <li><a href="Online course cer/m Describe the benefits of using cloud services.pdf" target="_blank">Benefits of Cloud Services</a></li>
-                      <li><a href="Online course cer/m Describe cost management in Azure.pdf" target="_blank">Cost Management in Azure</a></li>
-                      <li><a href="Online course cer/m Describe the core architectural components of Azure.pdf" target="_blank">Core Azure Architecture</a></li>
-                      <li><a href="Online course cer/m Describe features and tools for managing and deploying Azure resources.pdf" target="_blank">Managing &amp; Deploying Azure Resources</a></li>
-                      <li><a href="Online course cer/m Describe features and tools in Azure for governance and compliance.pdf" target="_blank">Azure Governance &amp; Compliance</a></li>
-                      <li><a href="Online course cer/m Describe monitoring tools in Azure.pdf" target="_blank">Azure Monitoring Tools</a></li>
-                      <li><a href="Online course cer/m Control and organize Azure resources with Azure Resource Manager.pdf" target="_blank">Azure Resource Manager</a></li>
-                      <li><a href="Online course cer/m Azure Policy initiatives.pdf" target="_blank">Azure Policy Initiatives</a></li>
-                      <li><a href="Online course cer/m Secure your Azure resources with Azure role-based access control (Azure RBAC).pdf" target="_blank">Azure RBAC</a></li>
-                      <li><a href="Online course cer/M Describe application-based threats.pdf" target="_blank">Application-Based Threats</a></li>
-                      <li><a href="Online course cer/M Describe basic cybersecurity threats, attacks, and mitigations.pdf" target="_blank">Cybersecurity Threats &amp; Mitigations</a></li>
-                      <li><a href="Online course cer/M Describe concepts of cryptography.pdf" target="_blank">Concepts of Cryptography</a></li>
-                      <li><a href="Online course cer/M Describe core infrastructure security services in Azure.pdf" target="_blank">Azure Infrastructure Security</a></li>
-                      <li><a href="Online course cer/M Describe device-based threats and security controls.pdf" target="_blank">Device-Based Threats &amp; Controls</a></li>
-                      <li><a href="Online course cer/M Describe identity concepts.pdf" target="_blank">Identity Concepts</a></li>
-                      <li><a href="Online course cer/M Describe security and compliance concepts.pdf" target="_blank">Security &amp; Compliance Concepts</a></li>
-                      <li><a href="Online course cer/M Describe security capabilities of Microsoft Sentinel.pdf" target="_blank">Microsoft Sentinel</a></li>
-                      <li><a href="Online course cer/M Describe the authentication capabilities of Microsoft Entra ID.pdf" target="_blank">Entra ID Authentication</a></li>
-                      <li><a href="Online course cer/M Describe the function and identity types of Microsoft Entra ID.pdf" target="_blank">Entra ID Identity Types</a></li>
-                      <li><a href="Online course cer/M Describe the security management capabilities in Azure.pdf" target="_blank">Azure Security Management</a></li>
-                      <li><a href="Online course cer/M Describe threat protection with Microsoft Defender XDR.pdf" target="_blank">Microsoft Defender XDR</a></li>
-                      <li><a href="Online course cer/M Create, configure, and manage identities.pdf" target="_blank">Create &amp; Manage Identities</a></li>
-                      <li><a href="Online course cer/M Manage Microsoft Entra identities.pdf" target="_blank">Manage Entra Identities</a></li>
-                      <li><a href="Online course cer/M Understand Microsoft Entra ID.pdf" target="_blank">Understand Entra ID</a></li>
-                      <li><a href="Online course cer/M Explore Generative AI.pdf" target="_blank">Explore Generative AI</a></li>
-                    </ul>
-                  </details>
-                </div>
-              </div>
-            </li>
-            <!-- COURSE CARD -->
-            <li class="blog-post-item active" data-cert-filter-item data-category="courses">
-              <div class="blog-content-box">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Microsoft AI</p>
-                    <span class="dot"></span>
-                    <p class="blog-category">46 Credentials</p>
-                  </div>
-                  <h3 class="h3 blog-item-title">Microsoft AI Foundry & Generative AI</h3>
-                  <details class="cert-details">
-                    <summary>View All 46 Certifications</summary>
-                    <ul class="cert-sublist">
-                      <li><a href="Online course cer/M Introduction to AI speech concepts.pdf" target="_blank">AI Speech Concepts</a></li>
-                      <li><a href="Online course cer/M Introduction to computer vision concepts.pdf" target="_blank">Computer Vision Concepts</a></li>
-                      <li><a href="Online course cer/M Introduction to machine learning concepts.pdf" target="_blank">Machine Learning Concepts</a></li>
-                      <li><a href="Online course cer/M Introduction to natural language processing concepts.pdf" target="_blank">NLP Concepts</a></li>
-                      <li><a href="Online course cer/M work smarter with ai.pdf" target="_blank">Work Smarter with AI</a></li>
-                      <li><a href="Online course cer/M effective prompts to achieve optimal results.pdf" target="_blank">Effective Prompting</a></li>
-                      <li><a href="Online course cer/M Analyze video.pdf" target="_blank">Analyze Video</a></li>
-                      <li><a href="Online course cer/M Classify images.pdf" target="_blank">Classify Images</a></li>
-                      <li><a href="Online course cer/M Detect objects in images.pdf" target="_blank">Detect Objects in Images</a></li>
-                      <li><a href="Online course cer/M Detect, analyze, and recognize faces.pdf" target="_blank">Face Detection &amp; Recognition</a></li>
-                      <li><a href="Online course cer/M Generate images with AI.pdf" target="_blank">Generate Images with AI</a></li>
-                      <li><a href="Online course cer/m Read text in images.pdf" target="_blank">Read Text in Images (OCR)</a></li>
-                      <li><a href="Online course cer/m Analyze text with Azure Language in Foundry Tools.pdf" target="_blank">Analyze Text with Azure Language</a></li>
-                      <li><a href="Online course cer/m Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools.pdf" target="_blank">Create Speech-Enabled Apps</a></li>
-                      <li><a href="Online course cer/m Develop a speech-capable generative AI application.pdf" target="_blank">Speech-Capable GenAI App</a></li>
-                      <li><a href="Online course cer/M Develop a RAG-based solution with your own data using Microsoft Foundry.pdf" target="_blank">RAG-Based Solution with Foundry</a></li>
-                      <li><a href="Online course cer/M Develop a generative AI chat app with Microsoft Foundry.pdf" target="_blank">GenAI Chat App with Foundry</a></li>
-                      <li><a href="Online course cer/M Develop a vision-enabled generative AI application.pdf" target="_blank">Vision-Enabled GenAI App</a></li>
-                      <li><a href="Online course cer/M Develop an AI app with the Microsoft Foundry SDK.pdf" target="_blank">AI App with Foundry SDK</a></li>
-                      <li><a href="Online course cer/M Evaluate generative AI performance in Microsoft Foundry portal.pdf" target="_blank">Evaluate GenAI Performance</a></li>
-                      <li><a href="Online course cer/M Fine-tune a language model with Microsoft Foundry.pdf" target="_blank">Fine-Tune Language Model</a></li>
-                      <li><a href="Online course cer/M Get started with prompt flow to develop language model apps in the Microsoft Foundry.pdf" target="_blank">Prompt Flow for LLM Apps</a></li>
-                      <li><a href="Online course cer/M Implement a responsible generative AI solution in Microsoft Foundry.pdf" target="_blank">Responsible GenAI Solution</a></li>
-                      <li><a href="Online course cer/M Optimize generative AI model performance with Microsoft Foundry.pdf" target="_blank">Optimize GenAI Performance</a></li>
-                      <li><a href="Online course cer/M Plan and prepare to develop AI solutions on Azure.pdf" target="_blank">Plan AI Solutions on Azure</a></li>
-                      <li><a href="Online course cer/M Select, deploy, and evaluate Microsoft Foundry models.pdf" target="_blank">Select, Deploy &amp; Evaluate Models</a></li>
-                      <li><a href="Online course cer/M Work smarter with Microsoft 365 Copilot Chat.pdf" target="_blank">Work Smarter with M365 Copilot</a></li>
-                      <li><a href="Online course cer/M Explore prebuilt Microsoft 365 Copilot agents.pdf" target="_blank">Prebuilt M365 Copilot Agents</a></li>
-                      <li><a href="Online course cer/m Integrate your agent with Microsoft 365.pdf" target="_blank">Integrate Agent with M365</a></li>
-                      <li><a href="Online course cer/m ai microsoft capilot using ai.pdf" target="_blank">AI Copilot &#8211; Using AI</a></li>
-                      <li><a href="Online course cer/m Build agent-driven workflows using Microsoft Foundry.pdf" target="_blank">Agent-Driven Workflows</a></li>
-                      <li><a href="Online course cer/m Build knowledge-enhanced AI agents with Foundry IQ.pdf" target="_blank">Knowledge-Enhanced AI Agents</a></li>
-                      <li><a href="Online course cer/m Develop AI agents with Microsoft Foundry and Visual Studio Code.pdf" target="_blank">AI Agents with VS Code &amp; Foundry</a></li>
-                      <li><a href="Online course cer/m Develop a speech agent with the Azure Speech MCP server.pdf" target="_blank">Speech Agent with MCP Server</a></li>
-                      <li><a href="Online course cer/m Develop a text analysis agent with the Azure Language MCP server.pdf" target="_blank">Text Analysis Agent with MCP</a></li>
-                      <li><a href="Online course cer/m Develop an AI agent with Microsoft Agent Framework.pdf" target="_blank">AI Agent &#8211; Microsoft Framework</a></li>
-                      <li><a href="Online course cer/m Develop an Azure Speech Voice Live Agent in Microsoft Foundry.pdf" target="_blank">Azure Speech Voice Live Agent</a></li>
-                      <li><a href="Online course cer/m Discover Azure AI Agents with A2A.pdf" target="_blank">Azure AI Agents with A2A</a></li>
-                      <li><a href="Online course cer/m Integrate MCP Tools with Azure AI Agents.pdf" target="_blank">Integrate MCP Tools</a></li>
-                      <li><a href="Online course cer/m Integrate custom tools into your agent.pdf" target="_blank">Custom Tools Integration</a></li>
-                      <li><a href="Online course cer/m Orchestrate a multi-agent solution using the Microsoft Agent Framework.pdf" target="_blank">Multi-Agent Orchestration</a></li>
-                      <li><a href="Online course cer/M Design the Azure Virtual Desktop architecture.pdf" target="_blank">Design AVD Architecture</a></li>
-                      <li><a href="Online course cer/M Design for user identities and profiles.pdf" target="_blank">User Identities &amp; Profiles</a></li>
-                      <li><a href="Online course cer/M Explore Windows Editions.pdf" target="_blank">Explore Windows Editions</a></li>
-                      <li><a href="Online course cer/M Explore the Enterprise Desktop.pdf" target="_blank">Enterprise Desktop</a></li>
-                      <li><a href="Online course cer/Mahes IBM Communicating with impact.pdf" target="_blank">IBM &#8211; Communicating with Impact</a></li>
-                    </ul>
-                  </details>
-                </div>
-              </div>
-            </li>
-            <!-- COURSE CARD -->
-            <li class="blog-post-item active" data-cert-filter-item data-category="courses">
-              <div class="blog-content-box">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Microsoft & IBM</p>
-                    <span class="dot"></span>
-                    <p class="blog-category">0 Credentials</p>
-                  </div>
-                  <h3 class="h3 blog-item-title">Microsoft AVD & Professional Skills</h3>
-                  <details class="cert-details">
-                    <summary>View All 0 Certifications</summary>
-                    <ul class="cert-sublist">
-                    </ul>
-                  </details>
-                </div>
-              </div>
-            </li>
-
-            <!-- ===== EXTRA ===== -->
-            <li class="blog-post-item active" data-cert-filter-item data-category="extra">
-              <div class="blog-content-box">
-                <div class="blog-meta"><p class="blog-category">Extra</p><span class="dot"></span><p class="blog-category">Co-Curricular</p></div>
-                <h3 class="h3 blog-item-title">Co-Curricular Achievements</h3>
-                <p class="blog-text">Inter-collegiate participation and leadership achievement certificate.</p>
-                <details class="cert-details">
-                  <summary>&#128196; View Certificate</summary>
-                  <ul class="cert-sublist">
-                    <li><a href="Extra certi/MAHESWARI-M-Participant-Certificate.pdf" target="_blank">Participant Certificate &#8211; MAHESWARI M</a></li>
-                  </ul>
-                </details>
-              </div>
-            </li>
-
-          </ul>
-        </section>
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.3113951684396!2d79.31798637416895!3d10.423043789733526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaeec11b9c5e2f%3A0xd8c2e7701f2bdf7e!2sPattukkottai%2C%20Tamil%20Nadu%20614301!5e0!3m2!1sen!2sin!4v1719834000000!5m2!1sen!2sin"
-     width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
     </div>
+  </div>
 
+  <!-- Floating Top Glass Pill Navigation -->
+  <nav class="pill-nav" aria-label="Primary Navigation">
+    <a href="#about" class="active" data-section="about">Cover</a>
+    <a href="#experience" data-section="experience">Story</a>
+    <a href="#projects" data-section="projects">Builds</a>
+    <a href="#credentials" data-section="credentials">Vault</a>
+    <a href="#contact" data-section="contact">Contact</a>
+    <button type="button" id="spotlight-trigger" class="nav-search-btn" aria-label="Open real-time portfolio search (Ctrl+K)">
+      <span aria-hidden="true">⌕</span> Search <kbd>Ctrl+K</kbd>
+    </button>
+    <a href="./MW.pdf" target="_blank" rel="noopener" class="resume-pill">MW.pdf ↗</a>
+  </nav>
+
+  <!-- Right-Edge Chapter Progress Rail -->
+  <aside class="chapter-rail" aria-label="Editorial Chapters">
+    <a href="#about" class="rail-dot active" data-section="about" title="01 Cover"><span>01</span></a>
+    <a href="#experience" class="rail-dot" data-section="experience" title="02 Story"><span>02</span></a>
+    <a href="#projects" class="rail-dot" data-section="projects" title="03 Builds"><span>03</span></a>
+    <a href="#credentials" class="rail-dot" data-section="credentials" title="04 Vault"><span>04</span></a>
+    <a href="#contact" class="rail-dot" data-section="contact" title="05 Contact"><span>05</span></a>
+  </aside>
+
+  <main class="magazine-shell">
+    <!-- Chapter 01: Editorial Magazine Cover Hero -->
+    <section id="about" class="cover-section">
+      <div class="cover-copy">
+        <div class="issue-meta">
+          <span class="issue-pill">EDITION 2026 // APPLIED AI &amp; FULL-STACK</span>
+          <span class="coord-tag">MCA · ALAGAPPA UNIVERSITY</span>
+        </div>
+        <h1 class="hero-title">
+          Maheswari <em>M</em>
+        </h1>
+        <p class="hero-lead">
+          Applied AI Specialist &amp; Full-Stack Engineer crafting Microsoft Azure AI Foundry workflows, retrieval-augmented interfaces, and responsive commerce platforms.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./MW.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download Resume (MW.pdf)</a>
+          <a href="#projects" class="btn btn-ghost">Inspect 4 Builds</a>
+          <a href="#credentials" class="btn btn-ghost" id="hero-vault-cta">Explore Credential Vault</a>
+        </div>
+
+        <div class="discipline-deck" role="group" aria-label="3D Neural Discipline Focus">
+          <button type="button" class="node-btn active" data-node="ai" aria-pressed="true">
+            <span class="node-idx">01</span>
+            <span>Applied AI</span>
+          </button>
+          <button type="button" class="node-btn" data-node="fullstack" aria-pressed="false">
+            <span class="node-idx">02</span>
+            <span>Full-Stack</span>
+          </button>
+          <button type="button" class="node-btn" data-node="cloud" aria-pressed="false">
+            <span class="node-idx">03</span>
+            <span>Azure Cloud</span>
+          </button>
+          <button type="button" class="node-btn" data-node="data" aria-pressed="false">
+            <span class="node-idx">04</span>
+            <span>Data Science</span>
+          </button>
+        </div>
+        <p id="stage-readout" class="stage-readout">
+          Drag the 3D backdrop or select a discipline pill to focus the neural core.
+        </p>
+      </div>
+
+      <!-- Arch Editorial Portrait Cover (Easy Photo Swap: ./m photo high quality.jpeg) -->
+      <figure class="portrait-arch" id="portrait-card">
+        <div class="arch-frame">
+          <img
+            src="./m photo high quality.jpeg"
+            alt="Maheswari M portrait"
+            class="portrait-img"
+            onerror="this.closest('.arch-frame').classList.add('img-missing')"
+          />
+          <div class="portrait-fallback" aria-hidden="true">MM</div>
+        </div>
+        <figcaption class="arch-caption">
+          <span>FIG. 01 // PORTRAIT</span>
+          <strong>Maheswari M</strong>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Chapter 02: Academic & Internship Story -->
+    <section id="experience" class="editorial-section">
+      <div class="section-head">
+        <div>
+          <span class="chapter-num">CHAPTER 02</span>
+          <h2>Education &amp; Experience</h2>
+        </div>
+        <span class="section-tag">ACADEMIC + VIRTUAL INTERNSHIPS</span>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <span class="story-year">POSTGRADUATE</span>
+          <h3>Master of Computer Application (MCA)</h3>
+          <p class="story-org">Alagappa University</p>
+          <p>Advanced software architecture, cloud computing, and applied machine intelligence.</p>
+        </article>
+        <article class="story-card">
+          <span class="story-year">UNDERGRADUATE</span>
+          <h3>Bachelor of Computer Science</h3>
+          <p class="story-org">Gandhigram Rural Institute</p>
+          <p>Core algorithms, database systems, and full-stack web engineering foundations.</p>
+        </article>
+        <article class="story-card featured-story">
+          <span class="story-year">AICTE · EDUNET · MICROSOFT</span>
+          <h3>Virtual Intern — Artificial Intelligence &amp; Data Science</h3>
+          <p class="story-org">July–August &amp; Nov–Dec Cohorts</p>
+          <p>Delivered AI &amp; Data Science capstones, Microsoft AI Fundamentals, and Employability Skills with AI across 36 internship records.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Selected Engineering Work -->
+    <section id="projects" class="editorial-section">
+      <div class="section-head">
+        <div>
+          <span class="chapter-num">CHAPTER 03</span>
+          <h2>Selected Engineering Work</h2>
+        </div>
+        <span class="section-tag">CLICK ANY BUILD TO INSPECT ARCHITECTURE</span>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card" data-domain="fullstack" data-project="greenglow" tabindex="0" role="button">
+          <div class="case-top">
+            <span class="case-index">01</span>
+            <span class="card-meta">FULL-STACK · ECO COMMERCE</span>
+          </div>
+          <h3>Green Glow — Eco E-Commerce</h3>
+          <p>Sustainable product storefront with responsive catalog filtering, cart state, and clean checkout UX.</p>
+          <span class="inspect-link">Inspect Case Study →</span>
+        </article>
+
+        <article class="case-card" data-domain="fullstack" data-project="shoplane" tabindex="0" role="button">
+          <div class="case-top">
+            <span class="case-index">02</span>
+            <span class="card-meta">WEB DEVELOPMENT · RETAIL</span>
+          </div>
+          <h3>Shoplane — E-Commerce Store</h3>
+          <p>Modern multi-category retail interface engineered with modular components and dynamic product views.</p>
+          <span class="inspect-link">Inspect Case Study →</span>
+        </article>
+
+        <article class="case-card" data-domain="data" data-project="travelyaari" tabindex="0" role="button">
+          <div class="case-top">
+            <span class="case-index">03</span>
+            <span class="card-meta">UI/UX &amp; DATA · TRAVEL</span>
+          </div>
+          <h3>TravelYaari — Travel Platform</h3>
+          <p>Destination discovery and itinerary planning experience designed for clarity across mobile and desktop.</p>
+          <span class="inspect-link">Inspect Case Study →</span>
+        </article>
+
+        <article class="case-card" data-domain="ai" data-project="callcenter" tabindex="0" role="button">
+          <div class="case-top">
+            <span class="case-index">04</span>
+            <span class="card-meta">APPLIED AI · SUPPORT</span>
+          </div>
+          <h3>Call Center Assistance</h3>
+          <p>AI-assisted customer triage and response workflow integrating conversational intelligence.</p>
+          <span class="inspect-link">Inspect Case Study →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Verified Credential Vault -->
+    <section id="credentials" class="editorial-section">
+      <div class="section-head">
+        <div>
+          <span class="chapter-num">CHAPTER 04</span>
+          <h2>Verified Credential Vault</h2>
+        </div>
+        <span class="section-tag" id="cred-count">Loading verified files...</span>
+      </div>
+
+      <div class="vault-bar">
+        <div class="vault-search-wrap">
+          <input id="cred-search" class="vault-search" type="search" placeholder="Search Azure AI, IBM Datathon, Edunet, Python..." aria-label="Search credentials" />
+          <button type="button" id="cred-clear-btn" class="vault-clear-btn" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter credentials by folder">
+          <button type="button" class="chip active" data-cat="all">All</button>
+          <button type="button" class="chip" data-cat="Internship">Internships</button>
+          <button type="button" class="chip" data-cat="Online course cer">Online Courses</button>
+          <button type="button" class="chip" data-cat="Extra certi">Extra &amp; Datathon</button>
+        </div>
+      </div>
+
+      <div id="cred-grid" class="cred-list"></div>
+      <div class="vault-footer">
+        <button type="button" id="cred-toggle-btn" class="btn btn-ghost" hidden>Show All Credentials</button>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Contact -->
+    <section id="contact" class="contact-atelier">
+      <div class="contact-copy">
+        <span class="chapter-num" style="color:var(--champagne-light);">CHAPTER 05 // OPEN FOR ROLES</span>
+        <h2>Connect with Maheswari M</h2>
+        <p>Available for Full-Stack Developer, Applied AI Engineer, and Azure Cloud roles.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:maheswarimuruganantham57@gmail.com">maheswarimuruganantham57@gmail.com</a>
+        <a href="tel:+919025338899">+91 90253 38899</a>
+        <a href="https://www.linkedin.com/in/maheswari-m-621249358" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+      </div>
+    </section>
   </main>
 
+  <!-- Project Inspector Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close case study">✕</button>
+      <span id="modal-meta" class="card-meta"></span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <ul id="modal-highlights" class="modal-highlights"></ul>
+      <div id="modal-stack" class="modal-stack"></div>
+    </div>
+  </div>
 
+  <!-- Real-Time Portfolio Spotlight Search Modal -->
+  <div id="spotlight-modal" class="modal-backdrop spotlight-backdrop" role="dialog" aria-modal="true" aria-labelledby="spotlight-title" hidden>
+    <div class="spotlight-sheet">
+      <div class="spotlight-header">
+        <span class="spotlight-icon" aria-hidden="true">⌕</span>
+        <label id="spotlight-title" for="spotlight-input" class="sr-only">Real-Time Portfolio Search</label>
+        <input
+          id="spotlight-input"
+          class="spotlight-input"
+          type="search"
+          placeholder="Search builds, AI skills, Azure modules, internships, credentials..."
+          autocomplete="off"
+        />
+        <button type="button" id="spotlight-close" class="spotlight-esc" aria-label="Close search">ESC</button>
+      </div>
 
+      <div class="spotlight-tabs" role="tablist" aria-label="Filter search results">
+        <button type="button" class="spot-tab active" data-scope="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="spot-tab" data-scope="project" role="tab" aria-selected="false">Builds</button>
+        <button type="button" class="spot-tab" data-scope="domain" role="tab" aria-selected="false">3D Domains</button>
+        <button type="button" class="spot-tab" data-scope="story" role="tab" aria-selected="false">Story</button>
+        <button type="button" class="spot-tab" data-scope="credential" role="tab" aria-selected="false">Credentials</button>
+        <span id="spotlight-count" class="spotlight-count"></span>
+      </div>
 
+      <div class="spotlight-suggestions" id="spotlight-suggestions">
+        <span class="spot-hint">Quick jump:</span>
+        <button type="button" class="spot-pill" data-query="Azure AI">Azure AI</button>
+        <button type="button" class="spot-pill" data-query="Datathon">IBM Datathon</button>
+        <button type="button" class="spot-pill" data-query="Full-Stack">Full-Stack</button>
+        <button type="button" class="spot-pill" data-query="Python">Python</button>
+        <button type="button" class="spot-pill" data-query="Edunet">Edunet</button>
+      </div>
 
+      <div id="spotlight-results" class="spotlight-results" role="listbox" aria-label="Search results"></div>
 
-  <!--
-    - custom js link
-  -->
+      <div class="spotlight-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="./assets/js/credentials-data.js"></script>
+  <script src="./assets/js/scene3d.js"></script>
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
-
 </html>
