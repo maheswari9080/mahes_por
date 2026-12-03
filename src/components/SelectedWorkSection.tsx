@@ -1,10 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -12,70 +7,51 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project, onSelect }: ProjectCardProps) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
-    setTilt({ rx, ry });
-  };
-
   return (
-    <article
-      onPointerMove={handleMove}
-      onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      style={{
-        transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-      }}
-      className="project-reveal group flex flex-col overflow-hidden rounded-3xl border border-[#1c1b18]/12 bg-[#fcfaf5] shadow-[0_22px_55px_rgba(28,27,24,0.06)] transition-transform duration-200 ease-out"
-    >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-[#1c1b18]/10 bg-[#ede7dc]">
+    <article className="project-card group flex flex-col overflow-hidden rounded-xl border border-[#141517]/10 bg-[#ffffff] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141517]/25 hover:shadow-[0_12px_32px_rgba(20,21,23,0.06)]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-[#141517]/10 bg-[#f0f0ec]">
         <img
           src={project.image}
           alt={project.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
-          <span className="font-mono-arch rounded-full bg-[#fcfaf5]/90 px-3 py-1 text-[11px] font-medium text-[#1c1b18] backdrop-blur-sm">
-            {project.index}
-          </span>
-          <span className="font-mono-arch rounded-full bg-[#1c1b18]/85 px-3 py-1 text-[11px] text-[#fcfaf5]">
-            {project.year}
-          </span>
-        </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-8">
-        <span className="font-mono-arch text-[11px] tracking-[0.18em] text-[#9a7b4f] uppercase">
-          {project.category}
-        </span>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono-tech text-xs font-medium text-[#1e40af]">
+            {project.category}
+          </span>
+          <span className="font-mono-tech text-xs text-[#52555c]">{project.year}</span>
+        </div>
 
-        <h3 className="font-display mt-2 text-3xl font-semibold text-[#1c1b18]">
+        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#141517]">
           {project.title}
         </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#57534a]">{project.shortDesc}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-[#52555c]">
+          {project.shortDesc}
+        </p>
 
         <div className="mt-5 flex flex-wrap gap-1.5">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-mono-arch rounded-full border border-[#1c1b18]/12 bg-[#ede7dc]/80 px-3 py-1 text-[11px] text-[#1c1b18]"
+              className="font-mono-tech rounded-lg border border-[#141517]/10 bg-[#f8f8f6] px-2.5 py-1 text-[11px] text-[#141517]"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        <div className="mt-6 border-t border-[#1c1b18]/10 pt-5">
+        <div className="mt-5 border-t border-[#141517]/10 pt-4">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="font-mono-arch inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#1c1b18] uppercase transition-colors hover:text-[#6e5430]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141517] transition-colors hover:text-[#1e40af]"
           >
-            View Project
+            View details
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>
@@ -89,51 +65,21 @@ export default function SelectedWorkSection({
 }: {
   onSelectProject: (project: ProjectItem) => void;
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.project-reveal', {
-        y: 36,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="work"
-      className="mx-auto w-full max-w-7xl px-6 py-24 md:px-12 lg:px-20 lg:py-32"
+      className="mx-auto w-full max-w-7xl border-t border-[#141517]/10 px-6 py-20 md:px-12 lg:px-20 lg:py-24"
     >
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#1c1b18]/12 pb-6">
-        <div>
-          <span className="font-mono-arch text-xs tracking-[0.2em] text-[#9a7b4f] uppercase">
-            03 / SELECTED WORK
-          </span>
-          <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight text-[#1c1b18] sm:text-5xl">
-            Architectural Case Studies
-          </h2>
-        </div>
-        <span className="font-mono-arch text-xs text-[#57534a] uppercase">
-          4 VERIFIED BUILDS · FULL-STACK &amp; REACT
-        </span>
+      <div className="mb-10 max-w-2xl">
+        <h2 className="text-3xl font-bold tracking-tight text-[#141517] sm:text-4xl">
+          Selected Projects
+        </h2>
+        <p className="mt-2 text-base text-[#52555c]">
+          Web applications built with React, PHP, JavaScript, and responsive CSS.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.id} project={project} onSelect={onSelectProject} />
         ))}

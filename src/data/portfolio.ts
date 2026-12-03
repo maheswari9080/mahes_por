@@ -16,7 +16,6 @@ export interface ExpertiseCluster {
   index: string;
   title: string;
   subtitle: string;
-  geometry: 'monolith' | 'arch' | 'grid' | 'prism';
   skills: string[];
 }
 
@@ -31,14 +30,13 @@ export interface TimelineEntry {
 }
 
 export const PROFILE = {
-  brand: 'AUREUM',
   name: 'Maheswari M',
   title: 'Full-Stack & Applied AI Developer',
-  location: 'Thanjavur, Tamil Nadu, India',
-  availability: 'Available for Full-Stack, Applied AI & Cloud Roles',
-  heroHeadline: 'DESIGNING IDEAS INTO REALITY.',
+  location: 'Thanjavur, Tamil Nadu',
+  availability: 'Open to Full-Stack & Applied AI roles',
+  heroHeadline: 'Building practical web apps and applied AI tools.',
   heroSubtitle:
-    'An independent creative mind exploring technology, design, and meaningful digital experiences.',
+    'MCA student in Thanjavur working across React, Node.js, PHP, and Python ML—backed by hands-on internships and 133 verified credentials.',
   email: 'maheswarimuruganantham57@gmail.com',
   phone: '+91 90253 38899',
   linkedin: 'https://www.linkedin.com/in/maheswari-m-621249358',
@@ -46,95 +44,95 @@ export const PROFILE = {
   resumeUrl: './MW.pdf',
   portraitUrl: './m photo high quality.jpeg',
   summary:
-    'Aspiring IT professional with practical experience in full-stack and backend development through internships and projects. Skilled in modern web technologies and eager to apply technical knowledge to real-world challenges.',
+    "I'm an MCA student at Alagappa University with a B.Sc. in Computer Science from Gandhigram Rural Institute. Over the past two years, I've built full-stack web projects and completed virtual internships in Python, data analytics, and applied AI.",
   philosophy:
-    'Combining strong analytical thinking, adaptability, and a passion for learning new tools with structured software engineering and human-centered interfaces.',
+    'I like keeping things straightforward: write clean, readable code, test edge cases early, and build interfaces that people can navigate without guesswork.',
   interests: [
-    'Applied Artificial Intelligence & RAG Systems',
-    'Responsive Full-Stack Web Architecture',
+    'Applied AI, RAG & Fine-Tuning',
+    'Full-Stack Web Development',
     'Data Analytics & Machine Learning',
-    'UI/UX Craft & Accessible Design',
+    'Accessible, Responsive UI',
   ],
   languages: ['Tamil (Native)', 'English'],
   softSkills: [
-    'Collaborative Teamwork',
-    'Continuous Learning Agility',
-    'Analytical Problem-Solving',
-    'Professional Communication & Distillation',
+    'Team collaboration',
+    'Fast learner with new tools',
+    'Analytical debugging',
+    'Clear documentation',
   ],
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'greenglow',
+    id: 'callcenter',
     index: '01',
+    title: 'Call Center Assistance',
+    category: 'Web Application',
+    year: '2026',
+    image: './assets/images/project-4.png',
+    shortDesc:
+      'Support dashboard built with React to help operators handle customer tickets and lookup workflows without clutter.',
+    fullDesc:
+      'Built a responsive web-based customer support interface using React. Focused on clear navigation, predictable layout hierarchy, and fast access to common operator actions during support calls.',
+    technologies: ['React', 'JavaScript', 'HTML5', 'CSS3'],
+    highlights: [
+      'Structured dashboard layout for quick ticket scanning',
+      'Component-based React UI for smooth view switching',
+      'Responsive grid that adapts cleanly across desktop and tablet screens',
+    ],
+  },
+  {
+    id: 'greenglow',
+    index: '02',
     title: 'Green Glow',
-    category: 'Eco E-Commerce Platform',
+    category: 'E-Commerce Web App',
     year: '2025',
     image: './assets/images/project-1.jpg',
     shortDesc:
-      'Sustainable living storefront created as a user-focused environmental awareness and eco-commerce solution.',
+      'Eco-friendly product storefront with category browsing, product pages, and PHP backend handling.',
     fullDesc:
-      'Built a platform promoting sustainable living with a user-focused environmental awareness experience, encouraging greener lifestyle choices through structured product discovery and clean checkout flows.',
+      'Created a full-stack storefront for sustainable everyday products. Implemented product catalog views, client-side interactions in JavaScript, and server-side form and catalog processing in PHP.',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP'],
     highlights: [
-      'Built a platform promoting sustainable living and eco-conscious choices',
-      'Created a user-focused environmental awareness solution',
-      'Engineered structured product catalog browsing and backend PHP integration',
+      'Product catalog browsing with clean category filtering',
+      'PHP backend integration for storefront requests',
+      'Mobile-friendly layout built without heavy frontend frameworks',
     ],
   },
   {
     id: 'shoplane',
-    index: '02',
+    index: '03',
     title: 'Shoplane',
-    category: 'Retail E-Commerce Store',
+    category: 'Retail Storefront',
     year: '2025',
     image: './assets/images/sho.png',
     shortDesc:
-      'Multi-category retail e-commerce platform built for smooth browsing, cart management, and checkout.',
+      'Multi-category retail storefront featuring interactive cart state, item counts, and a responsive checkout flow.',
     fullDesc:
-      'Designed and implemented a responsive retail storefront featuring modular product listing, interactive cart updates, and streamlined checkout flows for high user engagement.',
+      'Designed and built a retail e-commerce frontend using Bootstrap and vanilla JavaScript. Users can browse clothing and accessories, add or remove items in the cart, and review order totals before checkout.',
     technologies: ['HTML5', 'CSS3', 'Bootstrap', 'JavaScript'],
     highlights: [
-      'Built an e-commerce platform for smooth browsing and purchasing',
-      'Designed a user-friendly interface to improve engagement',
-      'Implemented product listing, cart state, and checkout features',
+      'Dynamic cart state and live item counter in JavaScript',
+      'Responsive product grid built with Bootstrap',
+      'Straightforward checkout summary flow',
     ],
   },
   {
     id: 'travelyaari',
-    index: '03',
+    index: '04',
     title: 'TravelYaari',
-    category: 'Travel Discovery Platform',
+    category: 'Travel Website',
     year: '2025',
     image: './assets/images/project-3.jpg',
     shortDesc:
-      'Responsive travel website showcasing tourist destinations with intuitive navigation and mobile optimization.',
+      'Destination discovery website showcasing travel spots with responsive cards and PHP backend support.',
     fullDesc:
-      'Designed and developed a responsive travel platform highlighting tourist destinations with interactive JavaScript UI elements and a mobile-first architectural layout.',
+      'Built a travel discovery site focused on Indian tourist destinations. Used JavaScript for interactive destination previews and PHP for backend handling, with a mobile-first layout.',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP'],
     highlights: [
-      'Designed and developed a responsive travel website showcasing tourist destinations',
-      'Implemented interactive UI elements using JavaScript to enhance user experience',
-      'Built a visually balanced frontend with optimized layout and mobile responsiveness',
-    ],
-  },
-  {
-    id: 'callcenter',
-    index: '04',
-    title: 'Call Center Assistance',
-    category: 'Web-Based Support Platform',
-    year: '2026',
-    image: './assets/images/project-4.png',
-    shortDesc:
-      'Structured, responsive web-based customer assistance platform built with React for smooth operator navigation.',
-    fullDesc:
-      'Developed a web-based support platform featuring a structured layout, responsive design, and streamlined interaction workflows to improve usability and resolution performance.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React'],
-    highlights: [
-      'Developed a web-based platform with structured layout and responsive design',
-      'Designed user-friendly interface for smooth navigation and interaction',
-      'Implemented core React functionalities to enhance usability and performance',
+      'Destination showcase with interactive JavaScript UI controls',
+      'Consistent mobile and desktop navigation',
+      'PHP backend integration for inquiry handling',
     ],
   },
 ];
@@ -143,32 +141,29 @@ export const EXPERTISE: ExpertiseCluster[] = [
   {
     id: 'frontend',
     index: '01',
-    title: 'Frontend Architecture',
-    subtitle: 'Responsive Interfaces & Component Systems',
-    geometry: 'monolith',
+    title: 'Frontend',
+    subtitle: 'Interfaces & responsive layouts',
     skills: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap', 'UI/UX Design'],
   },
   {
     id: 'backend',
     index: '02',
-    title: 'Backend & Databases',
-    subtitle: 'APIs, Server Logic & Data Modeling',
-    geometry: 'arch',
+    title: 'Backend & Data',
+    subtitle: 'Server logic, APIs & storage',
     skills: ['PHP', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs', 'Java'],
   },
   {
     id: 'ai',
     index: '03',
-    title: 'Applied AI & Data Science',
-    subtitle: 'Generative AI, RAG & Machine Learning',
-    geometry: 'prism',
+    title: 'Applied AI & ML',
+    subtitle: 'Models, RAG & analytics',
     skills: [
       'Python',
       'Machine Learning',
       'Generative AI',
-      'RAG Solutions & Fine-Tuning',
+      'RAG & Fine-Tuning',
       'NLP',
-      'Object Detection (Computer Vision)',
+      'Object Detection (CV)',
       'Data Analytics',
       'Azure AI Foundry',
     ],
@@ -176,15 +171,14 @@ export const EXPERTISE: ExpertiseCluster[] = [
   {
     id: 'tooling',
     index: '04',
-    title: 'Engineering Tools & Security',
-    subtitle: 'Workflows, Versioning & Cyber Foundations',
-    geometry: 'grid',
+    title: 'Tools & Security',
+    subtitle: 'Workflows & fundamentals',
     skills: [
       'Git',
       'GitHub',
       'Postman',
       'VS Code',
-      'AI IDEs & Integration',
+      'AI IDEs',
       'Cyber Security',
       'Cryptography',
     ],
@@ -194,51 +188,51 @@ export const EXPERTISE: ExpertiseCluster[] = [
 export const TIMELINE: TimelineEntry[] = [
   {
     id: 'mca',
-    period: 'July 2025 – May 2027',
+    period: 'Jul 2025 – May 2027',
     kind: 'Education',
     title: 'Master of Computer Application (MCA)',
     organization: 'Alagappa University',
     description:
-      'Postgraduate specialization in software engineering, cloud architecture, and applied artificial intelligence.',
-    highlights: ['Postgraduate Computer Applications', 'Applied AI & Full-Stack Focus'],
+      'Postgraduate coursework in software engineering, cloud systems, and applied artificial intelligence.',
+    highlights: ['Postgraduate Computer Applications', 'Applied AI & Full-Stack'],
   },
   {
     id: 'ai-nov',
-    period: 'November 2025 – December 2025',
+    period: 'Nov 2025 – Dec 2025',
     kind: 'Internship',
     title: 'Employability Skills & Digital Literacy with AI',
     organization: 'AICTE · Edunet · Microsoft Virtual Cohort',
     description:
-      'Acquired practical knowledge in AI, Data Analytics, and ML techniques through real-world mini-projects.',
+      'Worked on data cleaning, exploratory analysis, and introductory ML models through guided cohort mini-projects.',
     highlights: [
-      'Performed data cleaning, visualization, and exploratory analysis',
-      'Built and evaluated basic machine learning models',
-      'Collaborated on mini-projects using real-world data',
+      'Data cleaning & visualization',
+      'ML model evaluation',
+      'Cohort mini-projects',
     ],
   },
   {
     id: 'ai-jul',
-    period: 'July 2025 – August 2025',
+    period: 'Jul 2025 – Aug 2025',
     kind: 'Internship',
-    title: 'Virtual Internship on Artificial Intelligence & Data Science',
+    title: 'AI & Data Science Virtual Internship',
     organization: 'Virtual AI & Data Science Program',
     description:
-      'Hands-on foundation in AI and Data Science workflows, preprocessing pipelines, and model evaluation.',
+      'Practiced dataset preprocessing, feature preparation, and basic model training and accuracy testing.',
     highlights: [
-      'Assisted in data collection, preprocessing, and analysis',
-      'Built and tested simple machine learning models',
-      'Collaborated with team members to improve model performance and accuracy',
+      'Data collection & preprocessing',
+      'Model training & testing',
+      'Team collaboration',
     ],
   },
   {
     id: 'bsc',
-    period: 'June 2022 – June 2025',
+    period: 'Jun 2022 – Jun 2025',
     kind: 'Education',
     title: 'B.Sc. Computer Science',
     organization: 'Gandhigram Rural Institute',
     description:
-      'Undergraduate foundation in computer science, algorithms, database management, and web development.',
-    highlights: ['Core Computer Science', 'Web & Database Foundations'],
+      'Undergraduate degree covering core programming, algorithms, database management, and web development.',
+    highlights: ['Core Computer Science', 'Web & Databases'],
   },
   {
     id: 'certs',
@@ -247,11 +241,11 @@ export const TIMELINE: TimelineEntry[] = [
     title: '133 Verified Credentials & IBM Datathon 2026',
     organization: 'Microsoft, Infosys, IBM, GUVI & Edunet',
     description:
-      'Verified portfolio of Infosys AI Foundation & Generative AI, RAG-Based Solutions, Computer Vision, Azure AI Foundry, Python Data Analytics, and IBM Datathon 2026 participation.',
+      'Completed coursework and assessments across Infosys Generative AI, RAG solutions, Computer Vision, Azure AI Foundry, Python Data Analytics, and IBM Datathon 2026.',
     highlights: [
       '36 Internship Records',
-      '95 Cloud, AI & Software Course Certificates',
-      '2 Extra & Hackathon Records (IBM Datathon 2026)',
+      '95 Course Certificates',
+      '2 Datathon & Extra Records',
     ],
   },
 ];

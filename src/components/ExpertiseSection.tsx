@@ -1,125 +1,46 @@
-import { useState } from 'react';
-import { EXPERTISE, type ExpertiseCluster } from '../data/portfolio';
-
-function GeometricDiagram({
-  type,
-  active,
-}: {
-  type: ExpertiseCluster['geometry'];
-  active: boolean;
-}) {
-  const stroke = active ? '#9a7b4f' : '#57534a';
-  const fill = active ? 'rgba(154, 123, 79, 0.14)' : 'rgba(237, 231, 220, 0.6)';
-
-  if (type === 'monolith') {
-    return (
-      <svg viewBox="0 0 80 80" className="h-14 w-14 transition-transform duration-500" aria-hidden="true">
-        <rect x="16" y="12" width="22" height="56" fill={fill} stroke={stroke} strokeWidth="1.5" />
-        <rect x="42" y="24" width="22" height="44" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <line x1="10" y1="68" x2="70" y2="68" stroke={stroke} strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (type === 'arch') {
-    return (
-      <svg viewBox="0 0 80 80" className="h-14 w-14 transition-transform duration-500" aria-hidden="true">
-        <path
-          d="M18 68 V38 A22 22 0 0 1 62 38 V68 Z"
-          fill={fill}
-          stroke={stroke}
-          strokeWidth="1.5"
-        />
-        <circle cx="40" cy="38" r="7" fill="none" stroke={stroke} strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (type === 'prism') {
-    return (
-      <svg viewBox="0 0 80 80" className="h-14 w-14 transition-transform duration-500" aria-hidden="true">
-        <polygon points="40,12 66,58 14,58" fill={fill} stroke={stroke} strokeWidth="1.5" />
-        <line x1="40" y1="12" x2="40" y2="58" stroke={stroke} strokeWidth="1.2" />
-        <circle cx="40" cy="42" r="4" fill={stroke} />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 80 80" className="h-14 w-14 transition-transform duration-500" aria-hidden="true">
-      <rect x="14" y="14" width="22" height="22" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      <rect x="44" y="14" width="22" height="22" fill="none" stroke={stroke} strokeWidth="1.5" />
-      <rect x="14" y="44" width="22" height="22" fill="none" stroke={stroke} strokeWidth="1.5" />
-      <rect x="44" y="44" width="22" height="22" fill={fill} stroke={stroke} strokeWidth="1.5" />
-    </svg>
-  );
-}
+import { EXPERTISE } from '../data/portfolio';
 
 export default function ExpertiseSection() {
-  const [activeId, setActiveId] = useState<string>(EXPERTISE[0].id);
-
   return (
     <section
       id="expertise"
-      className="mx-auto w-full max-w-7xl px-6 py-24 md:px-12 lg:px-20 lg:py-32"
+      className="mx-auto w-full max-w-7xl border-t border-[#141517]/10 px-6 py-20 md:px-12 lg:px-20 lg:py-24"
     >
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#1c1b18]/12 pb-6">
-        <div>
-          <span className="font-mono-arch text-xs tracking-[0.2em] text-[#9a7b4f] uppercase">
-            04 / EXPERTISE
-          </span>
-          <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight text-[#1c1b18] sm:text-5xl">
-            Technical Disciplines
-          </h2>
-        </div>
-        <span className="font-mono-arch text-xs text-[#57534a] uppercase">
-          SELECT A CLUSTER TO INSPECT
-        </span>
+      <div className="mb-10 max-w-2xl">
+        <h2 className="text-3xl font-bold tracking-tight text-[#141517] sm:text-4xl">
+          Technical Stack
+        </h2>
+        <p className="mt-2 text-base text-[#52555c]">
+          Languages, frameworks, and tools I use across web development and applied AI.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {EXPERTISE.map((cluster) => {
-          const isActive = cluster.id === activeId;
-          return (
-            <button
-              key={cluster.id}
-              type="button"
-              onClick={() => setActiveId(cluster.id)}
-              onMouseEnter={() => setActiveId(cluster.id)}
-              aria-pressed={isActive}
-              className={`group flex flex-col justify-between rounded-3xl border p-7 text-left transition-all duration-300 ${
-                isActive
-                  ? 'border-[#9a7b4f] bg-[#fcfaf5] shadow-[0_22px_55px_rgba(28,27,24,0.08)]'
-                  : 'border-[#1c1b18]/12 bg-[#ede7dc]/45 hover:border-[#9a7b4f]/50 hover:bg-[#fcfaf5]'
-              }`}
-            >
-              <div className="flex w-full items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono-arch text-xs tracking-widest text-[#9a7b4f]">
-                    {cluster.index}
-                  </span>
-                  <h3 className="font-display mt-1 text-3xl font-semibold text-[#1c1b18]">
-                    {cluster.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#57534a]">{cluster.subtitle}</p>
-                </div>
-                <GeometricDiagram type={cluster.geometry} active={isActive} />
+      <div className="divide-y divide-[#141517]/10 border-y border-[#141517]/10">
+        {EXPERTISE.map((cluster) => (
+          <div
+            key={cluster.id}
+            className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-center md:gap-8"
+          >
+            <div className="md:col-span-4">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono-tech text-xs text-[#1e40af]">{cluster.index}</span>
+                <h3 className="text-lg font-semibold text-[#141517]">{cluster.title}</h3>
               </div>
+              <p className="mt-1 pl-7 text-sm text-[#52555c]">{cluster.subtitle}</p>
+            </div>
 
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-[#1c1b18]/10 pt-5">
-                {cluster.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className={`font-mono-arch rounded-full border px-3 py-1 text-xs transition-colors ${
-                      isActive
-                        ? 'border-[#9a7b4f]/40 bg-[#ede7dc] text-[#1c1b18]'
-                        : 'border-[#1c1b18]/12 bg-[#fcfaf5] text-[#57534a]'
-                    }`}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </button>
-          );
-        })}
+            <div className="flex flex-wrap gap-2 md:col-span-8">
+              {cluster.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="font-mono-tech rounded-lg border border-[#141517]/10 bg-[#ffffff] px-3 py-1.5 text-xs font-medium text-[#141517]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

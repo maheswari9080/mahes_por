@@ -67,7 +67,7 @@ export default function App() {
   }, [searchOpen, selectedProject]);
 
   return (
-    <div className="min-h-screen bg-[#f6f2ea] text-[#1c1b18]">
+    <div className="min-h-screen bg-[#f8f8f6] text-[#141517]">
       <FloatingNav
         activeSection={activeSection}
         onOpenSearch={() => setSearchOpen(true)}

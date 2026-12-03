@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #f6f2ea;
-  --ivory-elevated: #fcfaf5;
-  --sandstone: #ede7dc;
-  --sandstone-deep: #dfd5c5;
-  --charcoal: #1c1b18;
-  --charcoal-muted: #57534a;
-  --bronze: #9a7b4f;
-  --bronze-deep: #6e5430;
-  --bronze-soft: rgba(154, 123, 79, 0.14);
-  --hairline: rgba(28, 27, 24, 0.12);
-  --shadow-arch: 0 28px 70px rgba(28, 27, 24, 0.08);
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --paper: #f8f8f6;
+  --surface: #ffffff;
+  --surface-muted: #f0f0ec;
+  --ink: #141517;
+  --ink-muted: #52555c;
+  --accent: #1e40af;
+  --accent-hover: #1e3a8a;
+  --accent-soft: rgba(30, 64, 175, 0.08);
+  --hairline: rgba(20, 21, 23, 0.1);
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -20,38 +17,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--ivory);
-    color: var(--charcoal);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
   }
 
   body {
     margin: 0;
-    background-color: var(--ivory);
-    color: var(--charcoal);
+    background-color: var(--paper);
+    color: var(--ink);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: var(--bronze);
-    color: var(--ivory-elevated);
+    background-color: var(--accent);
+    color: #ffffff;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono-arch {
+.font-mono-tech {
   font-family: var(--font-mono);
-}
-
-.arch-surface {
-  background: rgba(252, 250, 245, 0.88);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--shadow-arch);
 }
 
 .no-scrollbar {
@@ -62,8 +49,8 @@
 }
 
 mark.rt-mark {
-  background: rgba(154, 123, 79, 0.28);
-  color: var(--charcoal);
+  background: rgba(30, 64, 175, 0.16);
+  color: var(--ink);
   padding: 0 3px;
   border-radius: 3px;
 }

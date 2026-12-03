@@ -28,41 +28,41 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
     return () => window.removeEventListener('pointermove', onMove);
   }, [reducedMotion, isMobile]);
 
-  const sandstoneMat = useMemo(
+  const slateMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#EAE3D5',
+        color: '#e4e6eb',
         roughness: 0.72,
         metalness: 0.06,
       }),
     []
   );
 
-  const travertineMat = useMemo(
+  const stoneMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#DDD3C2',
-        roughness: 0.82,
-        metalness: 0.04,
+        color: '#d0d5df',
+        roughness: 0.8,
+        metalness: 0.05,
       }),
     []
   );
 
-  const bronzeMat = useMemo(
+  const cobaltMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#9A7B4F',
-        roughness: 0.34,
-        metalness: 0.82,
+        color: '#1e40af',
+        roughness: 0.35,
+        metalness: 0.65,
       }),
     []
   );
 
-  const charcoalMat = useMemo(
+  const inkMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#2A2823',
-        roughness: 0.55,
+        color: '#1e2026',
+        roughness: 0.5,
         metalness: 0.25,
       }),
     []
@@ -70,12 +70,12 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
 
   useEffect(() => {
     return () => {
-      sandstoneMat.dispose();
-      travertineMat.dispose();
-      bronzeMat.dispose();
-      charcoalMat.dispose();
+      slateMat.dispose();
+      stoneMat.dispose();
+      cobaltMat.dispose();
+      inkMat.dispose();
     };
-  }, [sandstoneMat, travertineMat, bronzeMat, charcoalMat]);
+  }, [slateMat, stoneMat, cobaltMat, inkMat]);
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
@@ -108,7 +108,7 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
     }
   });
 
-  const groupX = isMobile ? 0 : 1.55;
+  const groupX = 1.85;
 
   return (
     <group ref={groupRef} position={[groupX, 0.1, 0]} scale={isMobile ? 0.78 : 1}>
@@ -118,31 +118,31 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
         floatIntensity={reducedMotion ? 0 : 0.28}
       >
         {/* Central Architectural Cantilever Column */}
-        <mesh castShadow receiveShadow position={[0, 0, 0]} material={sandstoneMat}>
+        <mesh castShadow receiveShadow position={[0, 0, 0]} material={slateMat}>
           <boxGeometry args={[0.92, 2.35, 0.92]} />
         </mesh>
 
-        {/* Interlocking Horizontal Sandstone Slab */}
-        <mesh castShadow receiveShadow position={[0.42, 0.38, 0.24]} material={travertineMat}>
+        {/* Interlocking Horizontal Slab */}
+        <mesh castShadow receiveShadow position={[0.42, 0.38, 0.24]} material={stoneMat}>
           <boxGeometry args={[1.65, 0.28, 0.72]} />
         </mesh>
 
         {/* Counterbalance Lower Plinth */}
-        <mesh castShadow receiveShadow position={[-0.45, -0.62, -0.2]} material={charcoalMat}>
+        <mesh castShadow receiveShadow position={[-0.45, -0.62, -0.2]} material={inkMat}>
           <boxGeometry args={[1.15, 0.22, 1.15]} />
         </mesh>
 
-        {/* Rotating Muted Bronze Geometric Core */}
-        <mesh ref={coreRef} castShadow position={[0.42, 0.96, 0.24]} material={bronzeMat}>
+        {/* Rotating Cobalt Geometric Core */}
+        <mesh ref={coreRef} castShadow position={[0.42, 0.96, 0.24]} material={cobaltMat}>
           <octahedronGeometry args={[0.38, 0]} />
         </mesh>
 
-        {/* Architectural Orbital Bronze Rings */}
+        {/* Orbital Rings */}
         <mesh
           ref={outerRingRef}
           castShadow
           rotation={[Math.PI * 0.32, Math.PI * 0.14, 0]}
-          material={bronzeMat}
+          material={cobaltMat}
         >
           <torusGeometry args={[1.68, 0.022, 24, 120]} />
         </mesh>
@@ -150,7 +150,7 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
         <mesh
           ref={innerRingRef}
           rotation={[Math.PI * 0.38, -Math.PI * 0.24, 0]}
-          material={charcoalMat}
+          material={inkMat}
         >
           <torusGeometry args={[1.32, 0.012, 16, 96]} />
         </mesh>
@@ -158,11 +158,11 @@ function ArchitecturalMonolith({ scrollProgress, reducedMotion, isMobile }: Scul
 
       <ContactShadows
         position={[0, -1.65, 0]}
-        opacity={0.32}
+        opacity={0.22}
         scale={7}
         blur={2.4}
         far={4}
-        color="#1c1b18"
+        color="#141517"
       />
     </group>
   );
@@ -174,9 +174,9 @@ function StaticArchitecturalFallback() {
       className="pointer-events-none absolute inset-0 flex items-center justify-end pr-10 opacity-30 md:pr-24"
       aria-hidden="true"
     >
-      <div className="relative h-72 w-72 rounded-full border border-[#9a7b4f]/40">
-        <div className="absolute inset-8 rotate-12 border border-[#1c1b18]/25 bg-[#ede7dc]/60" />
-        <div className="absolute inset-16 -rotate-6 border border-[#9a7b4f]/50" />
+      <div className="relative h-72 w-72 rounded-full border border-[#1e40af]/30">
+        <div className="absolute inset-8 rotate-12 border border-[#141517]/20 bg-[#f0f0ec]/60" />
+        <div className="absolute inset-16 -rotate-6 border border-[#1e40af]/40" />
       </div>
     </div>
   );
@@ -203,12 +203,16 @@ export default function HeroArchitectureScene({ scrollProgress }: { scrollProgre
     };
   }, []);
 
+  if (isMobile) {
+    return null;
+  }
+
   if (contextLost) {
     return <StaticArchitecturalFallback />;
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
       <Canvas
         shadows
         dpr={isMobile ? [1, 1.25] : [1, 1.75]}
@@ -221,17 +225,17 @@ export default function HeroArchitectureScene({ scrollProgress }: { scrollProgre
           });
         }}
       >
-        <ambientLight intensity={0.85} color="#fffaf0" />
-        <hemisphereLight args={['#fcfaf5', '#dfd5c5', 0.7]} />
+        <ambientLight intensity={0.95} color="#ffffff" />
+        <hemisphereLight args={['#ffffff', '#d0d5df', 0.75]} />
         <directionalLight
           castShadow
           position={[5, 7, 5]}
-          intensity={1.65}
-          color="#fff4e0"
+          intensity={1.55}
+          color="#f8fafc"
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
         />
-        <directionalLight position={[-4, -2, -3]} intensity={0.45} color="#9a7b4f" />
+        <directionalLight position={[-4, -2, -3]} intensity={0.5} color="#1e40af" />
         <ArchitecturalMonolith
           scrollProgress={scrollProgress}
           reducedMotion={reducedMotion}

@@ -36,51 +36,43 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="mx-auto w-full max-w-7xl px-6 py-24 md:px-12 lg:px-20 lg:py-32"
+      className="mx-auto w-full max-w-7xl border-t border-[#141517]/10 px-6 py-20 md:px-12 lg:px-20 lg:py-24"
     >
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#1c1b18]/12 pb-6">
-        <div>
-          <span className="font-mono-arch text-xs tracking-[0.2em] text-[#9a7b4f] uppercase">
-            05 / EXPERIENCE &amp; CREDENTIALS
-          </span>
-          <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight text-[#1c1b18] sm:text-5xl">
-            Timeline &amp; Verified Archive
-          </h2>
-        </div>
-        <span className="font-mono-arch text-xs text-[#57534a] uppercase">
-          EDUCATION · INTERNSHIPS · {CREDENTIALS.length} CREDENTIALS
-        </span>
+      <div className="mb-10 max-w-2xl">
+        <h2 className="text-3xl font-bold tracking-tight text-[#141517] sm:text-4xl">
+          Education &amp; Experience
+        </h2>
+        <p className="mt-2 text-base text-[#52555c]">
+          Academic background, virtual internships, and {CREDENTIALS.length} verified certificates.
+        </p>
       </div>
 
-      {/* Clean Editorial Vertical Timeline */}
-      <div className="relative space-y-6 border-l border-[#1c1b18]/18 pl-6 sm:pl-10">
+      {/* Clean Editorial Timeline */}
+      <div className="space-y-8 border-l border-[#141517]/15 pl-6 sm:pl-8">
         {TIMELINE.map((entry) => (
-          <article
-            key={entry.id}
-            className="relative rounded-3xl border border-[#1c1b18]/12 bg-[#fcfaf5] p-6 shadow-[0_14px_40px_rgba(28,27,24,0.04)] sm:p-8"
-          >
+          <article key={entry.id} className="relative">
             <span
-              className="absolute top-8 -left-[31px] h-3 w-3 rounded-full border-2 border-[#f6f2ea] bg-[#9a7b4f] sm:-left-[47px]"
+              className="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full border-2 border-[#f8f8f6] bg-[#1e40af] sm:-left-[37px]"
               aria-hidden="true"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono-arch text-xs font-medium tracking-wider text-[#9a7b4f] uppercase">
-                {entry.kind}
-              </span>
-              <span className="font-mono-arch text-xs text-[#57534a]">{entry.period}</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <h3 className="text-lg font-bold text-[#141517] sm:text-xl">{entry.title}</h3>
+                <span className="font-mono-tech text-xs text-[#1e40af]">{entry.kind}</span>
+              </div>
+              <span className="font-mono-tech text-xs text-[#52555c]">{entry.period}</span>
             </div>
 
-            <h3 className="font-display mt-2 text-2xl font-semibold text-[#1c1b18] sm:text-3xl">
-              {entry.title}
-            </h3>
-            <p className="mt-1 text-sm font-medium text-[#6e5430]">{entry.organization}</p>
-            <p className="mt-3 text-sm leading-relaxed text-[#57534a]">{entry.description}</p>
+            <p className="mt-1 text-sm font-medium text-[#52555c]">{entry.organization}</p>
+            <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#52555c]">
+              {entry.description}
+            </p>
 
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {entry.highlights.map((h) => (
                 <li
                   key={h}
-                  className="font-mono-arch rounded-full border border-[#1c1b18]/10 bg-[#ede7dc]/75 px-3 py-1 text-[11px] text-[#1c1b18]"
+                  className="font-mono-tech rounded-lg border border-[#141517]/10 bg-[#ffffff] px-2.5 py-1 text-[11px] text-[#141517]"
                 >
                   {h}
                 </li>
@@ -90,46 +82,49 @@ export default function ExperienceSection() {
         ))}
       </div>
 
-      {/* Verified Credential Vault */}
-      <div className="mt-16 rounded-3xl border border-[#1c1b18]/12 bg-[#fcfaf5] p-6 shadow-[0_20px_55px_rgba(28,27,24,0.05)] sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1c1b18]/10 pb-5">
+      {/* Verified Credential Archive */}
+      <div className="mt-16 rounded-xl border border-[#141517]/10 bg-[#ffffff] p-6 sm:p-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#141517]/10 pb-5">
           <div>
-            <span className="font-mono-arch text-xs tracking-widest text-[#9a7b4f] uppercase">
-              VERIFIED DOCUMENT VAULT
-            </span>
-            <h3 className="font-display mt-1 text-2xl font-semibold text-[#1c1b18]">
-              Certificates, Internships &amp; Datathon Records
+            <h3 className="text-xl font-bold text-[#141517]">
+              Certificates &amp; Internship Records
             </h3>
+            <p className="mt-1 text-sm text-[#52555c]">
+              Search or filter all {CREDENTIALS.length} local PDF and image records.
+            </p>
           </div>
-          <span className="font-mono-arch text-xs text-[#57534a]">
+          <span className="font-mono-tech text-xs text-[#52555c]">
             {filteredCredentials.length} of {CREDENTIALS.length} files
           </span>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 basis-64">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#57534a]" />
+            <label htmlFor="credential-filter" className="sr-only">
+              Filter verified credentials
+            </label>
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#52555c]" />
             <input
+              id="credential-filter"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter Azure AI, IBM Datathon, Python, Edunet..."
-              aria-label="Filter verified credentials"
-              className="w-full rounded-full border border-[#1c1b18]/15 bg-[#f6f2ea] py-2.5 pr-9 pl-10 text-sm text-[#1c1b18] placeholder:text-[#57534a]/70 focus:border-[#9a7b4f] focus:outline-none"
+              className="w-full rounded-lg border border-[#141517]/15 bg-[#f8f8f6] py-2 pr-9 pl-10 text-sm text-[#141517] placeholder:text-[#52555c]/75 focus:border-[#1e40af] focus:bg-[#ffffff] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear filter"
-                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-[#ede7dc] text-[#1c1b18]"
+                className="absolute top-1/2 right-2.5 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md bg-[#f0f0ec] text-[#141517]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {FOLDERS.map((f) => {
               const active = folder === f.id;
               return (
@@ -140,10 +135,10 @@ export default function ExperienceSection() {
                     setFolder(f.id);
                     setShowAll(false);
                   }}
-                  className={`font-mono-arch rounded-full border px-3.5 py-2 text-[11px] transition-colors ${
+                  className={`font-mono-tech rounded-lg border px-3 py-2 text-xs transition-colors ${
                     active
-                      ? 'border-[#1c1b18] bg-[#1c1b18] text-[#fcfaf5]'
-                      : 'border-[#1c1b18]/14 bg-[#f6f2ea] text-[#57534a] hover:border-[#9a7b4f] hover:text-[#1c1b18]'
+                      ? 'border-[#141517] bg-[#141517] text-[#ffffff]'
+                      : 'border-[#141517]/12 bg-[#f8f8f6] text-[#52555c] hover:border-[#141517]/30 hover:text-[#141517]'
                   }`}
                 >
                   {f.label}
@@ -154,28 +149,28 @@ export default function ExperienceSection() {
         </div>
 
         {visibleCredentials.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[#57534a]">
-            No verified files match "{query}". Clear the search to view all records.
+          <p className="py-10 text-center text-sm text-[#52555c]">
+            No verified files match &ldquo;{query}&rdquo;. Clear the search to view all records.
           </p>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleCredentials.map((cred) => (
               <a
                 key={cred.path}
                 href={encodeURI(cred.path)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-3 rounded-2xl border border-[#1c1b18]/10 bg-[#f6f2ea]/75 p-4 transition-all hover:border-[#9a7b4f] hover:bg-[#fcfaf5]"
+                className="group flex items-start justify-between gap-3 rounded-lg border border-[#141517]/10 bg-[#f8f8f6] p-3.5 transition-colors hover:border-[#1e40af]/50 hover:bg-[#ffffff]"
               >
                 <div className="min-w-0">
-                  <span className="font-mono-arch block text-[10px] tracking-wider text-[#9a7b4f] uppercase">
+                  <span className="font-mono-tech block text-[10px] tracking-wider text-[#1e40af] uppercase">
                     {cred.ext} · {cred.folder}
                   </span>
-                  <strong className="mt-1 block truncate text-sm font-medium text-[#1c1b18]">
+                  <strong className="mt-1 block truncate text-sm font-medium text-[#141517]">
                     {cred.title}
                   </strong>
                 </div>
-                <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-[#57534a] transition-colors group-hover:text-[#9a7b4f]" />
+                <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-[#52555c] transition-colors group-hover:text-[#1e40af]" />
               </a>
             ))}
           </div>
@@ -186,7 +181,7 @@ export default function ExperienceSection() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="font-mono-arch rounded-full border border-[#1c1b18]/18 bg-[#ede7dc] px-5 py-2.5 text-xs font-medium text-[#1c1b18] transition-colors hover:bg-[#1c1b18] hover:text-[#fcfaf5]"
+              className="rounded-lg border border-[#141517]/15 bg-[#f8f8f6] px-4 py-2 text-xs font-semibold text-[#141517] transition-colors hover:bg-[#141517] hover:text-[#ffffff]"
             >
               {showAll
                 ? 'Show Compact View (9)'
